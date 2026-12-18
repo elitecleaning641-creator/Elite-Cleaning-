@@ -1,0 +1,860 @@
+```html
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Cleaning | Servizi di Pulizia in Costa Smeralda & Tempio Pausania</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        emeraldCoast: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        navyDeep: '#0c2340',
+                        goldAccent: '#c5a059',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and gradient overlays */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(12, 35, 64, 0.88) 0%, rgba(15, 118, 110, 0.78) 100%),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emeraldCoast-600 to-navyDeep flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-sparkles text-lg text-goldAccent"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-navyDeep leading-none">
+                            Elite <span class="text-emeraldCoast-600">Cleaning</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-goldAccent mt-0.5" data-i18n="brand_sub">
+                            Costa Smeralda • Sardegna
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-slate-700">
+                    <a href="#home" class="hover:text-emeraldCoast-600 transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#services" class="hover:text-emeraldCoast-600 transition-colors" data-i18n="nav_services">Servizi</a>
+                    <a href="#about" class="hover:text-emeraldCoast-600 transition-colors" data-i18n="nav_about">Chi Siamo</a>
+                    <a href="#contact" class="hover:text-emeraldCoast-600 transition-colors" data-i18n="nav_contact">Contatti</a>
+                </nav>
+
+                <!-- Right Actions: Language Switcher + CTA -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Language Switcher -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-full border border-slate-200">
+                        <button onclick="setLanguage('it')" id="btn-it" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-navyDeep text-white shadow-sm">
+                            IT
+                        </button>
+                        <button onclick="setLanguage('ro')" id="btn-ro" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-navyDeep">
+                            RO
+                        </button>
+                        <button onclick="setLanguage('en')" id="btn-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-navyDeep">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Quick Call Button (Desktop) -->
+                    <a href="tel:+393936400775" class="hidden sm:inline-flex items-center gap-2 bg-emeraldCoast-600 hover:bg-emeraldCoast-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all">
+                        <i class="fa-solid fa-phone text-xs"></i>
+                        <span data-i18n="nav_cta">Chiama Ora</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-navyDeep hover:bg-slate-100 transition-colors" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full left-0">
+            <div class="px-4 py-5 space-y-3 flex flex-col font-medium text-slate-700">
+                <a href="#home" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-emeraldCoast-50 hover:text-emeraldCoast-700" data-i18n="nav_home">Home</a>
+                <a href="#services" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-emeraldCoast-50 hover:text-emeraldCoast-700" data-i18n="nav_services">Servizi</a>
+                <a href="#about" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-emeraldCoast-50 hover:text-emeraldCoast-700" data-i18n="nav_about">Chi Siamo</a>
+                <a href="#contact" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-emeraldCoast-50 hover:text-emeraldCoast-700" data-i18n="nav_contact">Contatti</a>
+                <a href="tel:+393936400775" class="mt-2 flex items-center justify-center gap-2 bg-emeraldCoast-600 text-white px-5 py-3 rounded-xl font-semibold shadow">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+39 393 640 0775</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-bg relative min-h-[92vh] flex items-center pt-24 pb-16 text-white overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-slate-50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-3xl">
+                <!-- Location Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-emeraldCoast-100 text-xs sm:text-sm font-medium mb-6">
+                    <i class="fa-solid fa-location-dot text-goldAccent"></i>
+                    <span data-i18n="hero_badge">Tempio Pausania • Tutta la Costa Smeralda</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-sm">
+                    <span data-i18n="hero_title_1">Eccellenza e Pulizia Impeccabile in</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldCoast-400 to-teal-200 block sm:inline" data-i18n="hero_title_2">Costa Smeralda</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-lg sm:text-xl text-slate-200 mb-10 leading-relaxed font-light" data-i18n="hero_subtitle">
+                    Servizi professionali di pulizia e igienizzazione per uffici, hotel, case vacanza, pulizie post-cantiere e divani. Cura dei dettagli e affidabilità garantita in tutta la Sardegna settentrionale.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="inline-flex items-center justify-center gap-3 bg-goldAccent hover:bg-amber-600 text-white px-8 py-4 rounded-full font-semibold text-base shadow-xl hover:shadow-2xl transition-all">
+                        <span data-i18n="hero_cta_primary">Richiedi Preventivo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/393936400775?text=Salve%20Elite%20Cleaning,%20vorrei%20richiedere%20un%20preventivo%20gratuito." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-semibold text-base transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl text-emeraldCoast-400"></i>
+                        <span data-i18n="hero_cta_whatsapp">Scrivici su WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Trust Highlights -->
+                <div class="mt-12 pt-8 border-t border-white/20 grid grid-cols-2 sm:grid-cols-3 gap-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-shield-halved text-2xl text-goldAccent"></i>
+                        <span class="text-sm font-medium text-slate-100" data-i18n="hero_trust_1">Personale Qualificato</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-leaf text-2xl text-emeraldCoast-400"></i>
+                        <span class="text-sm font-medium text-slate-100" data-i18n="hero_trust_2">Prodotti Professionali</span>
+                    </div>
+                    <div class="flex items-center gap-3 col-span-2 sm:col-span-1">
+                        <i class="fa-solid fa-clock text-2xl text-goldAccent"></i>
+                        <span class="text-sm font-medium text-slate-100" data-i18n="hero_trust_3">Puntualità Garantita</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-emeraldCoast-600 font-bold text-sm uppercase tracking-widest" data-i18n="services_kicker">I Nostri Servizi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navyDeep mt-2 mb-4" data-i18n="services_title">
+                    Soluzioni su Misura per Ogni Esigenza
+                </h2>
+                <div class="w-20 h-1 bg-goldAccent mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600" data-i18n="services_desc">
+                    Offriamo interventi rapidi, profondi e discreti in tutta la Costa Smeralda, adattandoci agli orari e alle necessità dei nostri clienti.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Uffici / Birouri -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldCoast-50 text-emeraldCoast-600 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navyDeep mb-3" data-i18n="srv1_title">Uffici</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="srv1_desc">
+                            Pulizia ordinaria e straordinaria di uffici, studi professionali e locali commerciali per garantire un ambiente di lavoro sano, ordinato e accogliente.
+                        </p>
+                    </div>
+                    <a href="#contact" onclick="selectService('Uffici / Birouri')" class="inline-flex items-center gap-2 text-emeraldCoast-600 font-semibold text-sm hover:text-emeraldCoast-700">
+                        <span data-i18n="srv_btn">Richiedi info</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: Alberghi e Hotel -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-navyDeep/5 text-navyDeep flex items-center justify-center text-2xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-hotel"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navyDeep mb-3" data-i18n="srv2_title">Alberghi e Hotel</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="srv2_desc">
+                            Supporto specializzato per strutture ricettive, hotel e B&amp;B: igienizzazione camere, aree comuni, hall e preparazione stagionale ad alti standard.
+                        </p>
+                    </div>
+                    <a href="#contact" onclick="selectService('Alberghi e Hotel')" class="inline-flex items-center gap-2 text-emeraldCoast-600 font-semibold text-sm hover:text-emeraldCoast-700">
+                        <span data-i18n="srv_btn">Richiedi info</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: Case Vacanza -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center text-2xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-umbrella-beach"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navyDeep mb-3" data-i18n="srv3_title">Case Vacanza</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="srv3_desc">
+                            Gestione pulizie per ville e appartamenti turistici con cambio ospiti (check-out/check-in), sanificazione bagni e cucine per recensioni a 5 stelle.
+                        </p>
+                    </div>
+                    <a href="#contact" onclick="selectService('Case Vacanza')" class="inline-flex items-center gap-2 text-emeraldCoast-600 font-semibold text-sm hover:text-emeraldCoast-700">
+                        <span data-i18n="srv_btn">Richiedi info</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4: Pulizie Post-Cantiere -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldCoast-50 text-emeraldCoast-600 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navyDeep mb-3" data-i18n="srv4_title">Pulizie Post-Cantiere</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="srv4_desc">
+                            Rimozione approfondita di polveri sottili, residui di vernice, stucco e calce dopo ristrutturazioni o nuove costruzioni. Ambienti pronti per essere vissuti.
+                        </p>
+                    </div>
+                    <a href="#contact" onclick="selectService('Pulizie Post-Cantiere')" class="inline-flex items-center gap-2 text-emeraldCoast-600 font-semibold text-sm hover:text-emeraldCoast-700">
+                        <span data-i18n="srv_btn">Richiedi info</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5: Pulizia Divani e Tappezzerie -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-navyDeep/5 text-navyDeep flex items-center justify-center text-2xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-couch"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navyDeep mb-3" data-i18n="srv5_title">Pulizia Divani e Tappezzerie</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="srv5_desc">
+                            Lavaggio e igienizzazione a fondo di divani, poltrone, materassi e tessuti. Eliminazione di macchie, acari e cattivi odori restituendo freschezza originale.
+                        </p>
+                    </div>
+                    <a href="#contact" onclick="selectService('Pulizia Divani e Tappezzerie')" class="inline-flex items-center gap-2 text-emeraldCoast-600 font-semibold text-sm hover:text-emeraldCoast-700">
+                        <span data-i18n="srv_btn">Richiedi info</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Highlight CTA Card -->
+                <div class="service-card bg-gradient-to-br from-navyDeep to-emeraldCoast-900 text-white rounded-2xl p-8 shadow-xl flex flex-col justify-center items-start">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-goldAccent text-xl mb-5">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3" data-i18n="srv_cta_title">Preventivo Gratuito e Veloce</h3>
+                    <p class="text-emeraldCoast-100 text-sm leading-relaxed mb-6" data-i18n="srv_cta_desc">
+                        Hai bisogno di un servizio personalizzato in Costa Smeralda? Contattaci oggi stesso per ricevere una proposta su misura.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-goldAccent hover:bg-amber-600 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-md transition-all">
+                        <span data-i18n="srv_cta_btn">Contattaci Ora</span>
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-24 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Visual Side -->
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Elite Cleaning Team Sardinia" 
+                            class="w-full h-[380px] sm:h-[460px] object-cover"
+                            onerror="this.src='https://placehold.co/800x600/0f766e/ffffff?text=Elite+Cleaning+Sardegna'"
+                        >
+                    </div>
+                    <!-- Floating Location Card -->
+                    <div class="absolute -bottom-6 -right-2 sm:right-6 bg-navyDeep text-white p-5 sm:p-6 rounded-2xl shadow-xl max-w-[260px] border border-white/10">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-map-location-dot text-goldAccent text-2xl"></i>
+                            <span class="font-bold text-sm uppercase tracking-wider" data-i18n="about_badge_title">Area Operativa</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-snug" data-i18n="about_badge_desc">
+                            Sede a Tempio Pausania e copertura completa in tutta la Costa Smeralda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div>
+                    <span class="text-emeraldCoast-600 font-bold text-sm uppercase tracking-widest" data-i18n="about_kicker">Chi Siamo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navyDeep mt-2 mb-6" data-i18n="about_title">
+                        Professionalità e Cura dei Dettagli in Sardegna
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-5" data-i18n="about_p1">
+                        Con sede a <strong>Tempio Pausania</strong>, <strong>Elite Cleaning</strong> nasce con l'obiettivo di offrire standard superiori nel settore delle pulizie civili, turistiche e commerciali in tutta la <strong>Costa Smeralda</strong>.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-8" data-i18n="about_p2">
+                        Che si tratti di una villa vista mare, di un hotel, di un ufficio o di un intervento intensivo post-cantiere, il nostro team opera con serietà, discrezione e attrezzature moderne per garantire risultati impeccabili.
+                    </p>
+
+                    <!-- Feature Checklist -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emeraldCoast-50/70">
+                            <i class="fa-solid fa-circle-check text-emeraldCoast-600 mt-1"></i>
+                            <span class="text-sm font-semibold text-navyDeep" data-i18n="about_feat_1">Massima Serietà e Fiducia</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emeraldCoast-50/70">
+                            <i class="fa-solid fa-circle-check text-emeraldCoast-600 mt-1"></i>
+                            <span class="text-sm font-semibold text-navyDeep" data-i18n="about_feat_2">Interventi Rapidi e Flessibili</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emeraldCoast-50/70">
+                            <i class="fa-solid fa-circle-check text-emeraldCoast-600 mt-1"></i>
+                            <span class="text-sm font-semibold text-navyDeep" data-i18n="about_feat_3">Copertura Tutta Costa Smeralda</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emeraldCoast-50/70">
+                            <i class="fa-solid fa-circle-check text-emeraldCoast-600 mt-1"></i>
+                            <span class="text-sm font-semibold text-navyDeep" data-i18n="about_feat_4">Igienizzazione Certificata</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-emeraldCoast-600 font-bold text-sm uppercase tracking-widest" data-i18n="contact_kicker">Contatti</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navyDeep mt-2 mb-4" data-i18n="contact_title">
+                    Richiedi il Tuo Preventivo Gratuito
+                </h2>
+                <div class="w-20 h-1 bg-goldAccent mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600" data-i18n="contact_desc">
+                    Compila il modulo oppure contattaci direttamente telefonicamente, via email o su WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- Contact Information Cards -->
+                <div class="lg:col-span-5 space-y-5">
+                    
+                    <!-- Phone Card -->
+                    <a href="tel:+393936400775" class="flex items-start gap-4 p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-emeraldCoast-400 hover:shadow-md transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-emeraldCoast-50 text-emeraldCoast-600 flex items-center justify-center text-xl shrink-0 group-hover:bg-emeraldCoast-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="contact_lbl_phone">Telefono</h4>
+                            <p class="text-lg font-bold text-navyDeep mt-0.5">+39 393 640 0775</p>
+                            <span class="text-xs text-emeraldCoast-600 font-medium" data-i18n="contact_call_hint">Clicca per chiamare subito</span>
+                        </div>
+                    </a>
+
+                    <!-- Email Card -->
+                    <a href="mailto:Elitecleaning641@gmail.com" class="flex items-start gap-4 p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-emeraldCoast-400 hover:shadow-md transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-navyDeep/5 text-navyDeep flex items-center justify-center text-xl shrink-0 group-hover:bg-navyDeep group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Email</h4>
+                            <p class="text-base sm:text-lg font-bold text-navyDeep mt-0.5 break-all">Elitecleaning641@gmail.com</p>
+                            <span class="text-xs text-emeraldCoast-600 font-medium" data-i18n="contact_email_hint">Inviaci un'email</span>
+                        </div>
+                    </a>
+
+                    <!-- Location Card -->
+                    <div class="flex items-start gap-4 p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="contact_lbl_location">Sede e Area</h4>
+                            <p class="text-lg font-bold text-navyDeep mt-0.5">Tempio Pausania, Sardegna</p>
+                            <p class="text-sm text-slate-600 mt-1" data-i18n="contact_area_desc">Operativi in tutta la Costa Smeralda</p>
+                        </div>
+                    </div>
+
+                    <!-- Direct WhatsApp Action -->
+                    <a href="https://wa.me/393936400775?text=Salve%20Elite%20Cleaning,%20vorrei%20informazioni%20sui%20vostri%20servizi%20di%20pulizia." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span data-i18n="contact_wa_btn">Chatta su WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Interactive Quote Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-lg border border-slate-100 p-6 sm:p-10">
+                    <h3 class="font-serif text-2xl font-bold text-navyDeep mb-6" data-i18n="form_title">Invia una Richiesta</h3>
+                    
+                    <form id="quoteForm" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_name">Nome e Cognome *</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emeraldCoast-500 focus:border-emeraldCoast-500 outline-none transition-all text-sm" placeholder="Mario Rossi">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_phone">Telefono *</label>
+                                <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emeraldCoast-500 focus:border-emeraldCoast-500 outline-none transition-all text-sm" placeholder="+39 ...">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emeraldCoast-500 focus:border-emeraldCoast-500 outline-none transition-all text-sm" placeholder="esempio@email.com">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_service">Servizio Richiesto *</label>
+                                <select id="service" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emeraldCoast-500 focus:border-emeraldCoast-500 outline-none transition-all text-sm bg-white">
+                                    <option value="Uffici / Birouri" data-i18n="srv1_title">Uffici</option>
+                                    <option value="Alberghi e Hotel" data-i18n="srv2_title">Alberghi e Hotel</option>
+                                    <option value="Case Vacanza" data-i18n="srv3_title">Case Vacanza</option>
+                                    <option value="Pulizie Post-Cantiere" data-i18n="srv4_title">Pulizie Post-Cantiere</option>
+                                    <option value="Pulizia Divani e Tappezzerie" data-i18n="srv5_title">Pulizia Divani e Tappezzerie</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_message">Messaggio / Località</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emeraldCoast-500 focus:border-emeraldCoast-500 outline-none transition-all text-sm resize-none" placeholder="Indica la zona (es. Porto Cervo, Olbia, Tempio) e le tue necessità..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-navyDeep hover:bg-emeraldCoast-700 text-white font-bold py-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="form_submit">Invia Richiesta</span>
+                        </button>
+                    </form>
+
+                    <!-- Inline Confirmation Message Box (No alert()) -->
+                    <div id="formFeedback" class="hidden mt-5 p-4 rounded-xl bg-emeraldCoast-50 border border-emeraldCoast-200 text-emeraldCoast-900 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-emeraldCoast-600 text-lg mt-0.5"></i>
+                        <div>
+                            <p class="font-bold" data-i18n="form_success_title">Grazie! Richiesta preparata con successo.</p>
+                            <p class="mt-1 text-emeraldCoast-800" data-i18n="form_success_desc">Stiamo aprendo il tuo client email o WhatsApp per completare l'invio a Elite Cleaning.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navyDeep text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldCoast-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-sparkles text-goldAccent"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Elite Cleaning</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footer_desc">
+                        Servizi professionali di pulizia in tutta la Costa Smeralda con sede a Tempio Pausania, Sardegna. Qualità, affidabilità e cura dei dettagli.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4" data-i18n="footer_links_title">Link Rapidi</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-emeraldCoast-400 transition-colors" data-i18n="nav_home">Home</a></li>
+                        <li><a href="#services" class="hover:text-emeraldCoast-400 transition-colors" data-i18n="nav_services">Servizi</a></li>
+                        <li><a href="#about" class="hover:text-emeraldCoast-400 transition-colors" data-i18n="nav_about">Chi Siamo</a></li>
+                        <li><a href="#contact" class="hover:text-emeraldCoast-400 transition-colors" data-i18n="nav_contact">Contatti</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contacts -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4" data-i18n="footer_contact_title">Contatti Diretti</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-goldAccent"></i>
+                            <a href="tel:+393936400775" class="hover:text-white transition-colors">+39 393 640 0775</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-goldAccent"></i>
+                            <a href="mailto:Elitecleaning641@gmail.com" class="hover:text-white transition-colors break-all">Elitecleaning641@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-goldAccent"></i>
+                            <span>Tempio Pausania, Sardegna</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-xs text-slate-400">
+                <p>&copy; <span id="year"></span> <strong>Elite Cleaning</strong>. <span data-i18n="footer_rights">Tutti i diritti riservati.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button (Mobile & Desktop) -->
+    <a href="https://wa.me/393936400775" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== JAVASCRIPT: i18n & INTERACTIVITY ==================== -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Pre-select service when clicking service card link
+        function selectService(serviceName) {
+            const selectEl = document.getElementById('service');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+        }
+
+        // Translation Dictionary (Italian, Romanian & English)
+        const translations = {
+            it: {
+                brand_sub: "Costa Smeralda • Sardegna",
+                nav_home: "Home",
+                nav_services: "Servizi",
+                nav_about: "Chi Siamo",
+                nav_contact: "Contatti",
+                nav_cta: "Chiama Ora",
+                hero_badge: "Tempio Pausania • Tutta la Costa Smeralda",
+                hero_title_1: "Eccellenza e Pulizia Impeccabile in ",
+                hero_title_2: "Costa Smeralda",
+                hero_subtitle: "Servizi professionali di pulizia e igienizzazione per uffici, hotel, case vacanza, pulizie post-cantiere e divani. Cura dei dettagli e affidabilità garantita in tutta la Sardegna settentrionale.",
+                hero_cta_primary: "Richiedi Preventivo",
+                hero_cta_whatsapp: "Scrivici su WhatsApp",
+                hero_trust_1: "Personale Qualificato",
+                hero_trust_2: "Prodotti Professionali",
+                hero_trust_3: "Puntualità Garantita",
+                services_kicker: "I Nostri Servizi",
+                services_title: "Soluzioni su Misura per Ogni Esigenza",
+                services_desc: "Offriamo interventi rapidi, profondi e discreti in tutta la Costa Smeralda, adattandoci agli orari e alle necessità dei nostri clienti.",
+                srv1_title: "Uffici",
+                srv1_desc: "Pulizia ordinaria e straordinaria di uffici, studi professionali e locali commerciali per garantire un ambiente di lavoro sano, ordinato e accogliente.",
+                srv2_title: "Alberghi e Hotel",
+                srv2_desc: "Supporto specializzato per strutture ricettive, hotel e B&B: igienizzazione camere, aree comuni, hall e preparazione stagionale ad alti standard.",
+                srv3_title: "Case Vacanza",
+                srv3_desc: "Gestione pulizie per ville e appartamenti turistici con cambio ospiti (check-out/check-in), sanificazione bagni e cucine per recensioni a 5 stelle.",
+                srv4_title: "Pulizie Post-Cantiere",
+                srv4_desc: "Rimozione approfondita di polveri sottili, residui di vernice, stucco e calce dopo ristrutturazioni o nuove costruzioni. Ambienti pronti per essere vissuti.",
+                srv5_title: "Pulizia Divani e Tappezzerie",
+                srv5_desc: "Lavaggio e igienizzazione a fondo di divani, poltrone, materassi e tessuti. Eliminazione di macchie, acari e cattivi odori restituendo freschezza originale.",
+                srv_btn: "Richiedi info",
+                srv_cta_title: "Preventivo Gratuito e Veloce",
+                srv_cta_desc: "Hai bisogno di un servizio personalizzato in Costa Smeralda? Contattaci oggi stesso per ricevere una proposta su misura.",
+                srv_cta_btn: "Contattaci Ora",
+                about_badge_title: "Area Operativa",
+                about_badge_desc: "Sede a Tempio Pausania e copertura completa in tutta la Costa Smeralda.",
+                about_kicker: "Chi Siamo",
+                about_title: "Professionalità e Cura dei Dettagli in Sardegna",
+                about_p1: "Con sede a <strong>Tempio Pausania</strong>, <strong>Elite Cleaning</strong> nasce con l'obiettivo di offrire standard superiori nel settore delle pulizie civili, turistiche e commerciali in tutta la <strong>Costa Smeralda</strong>.",
+                about_p2: "Che si tratti di una villa vista mare, di un hotel, di un ufficio o di un intervento intensivo post-cantiere, il nostro team opera con serietà, discrezione e attrezzature moderne per garantire risultati impeccabili.",
+                about_feat_1: "Massima Serietà e Fiducia",
+                about_feat_2: "Interventi Rapidi e Flessibili",
+                about_feat_3: "Copertura Tutta Costa Smeralda",
+                about_feat_4: "Igienizzazione Certificata",
+                contact_kicker: "Contatti",
+                contact_title: "Richiedi il Tuo Preventivo Gratuito",
+                contact_desc: "Compila il modulo oppure contattaci direttamente telefonicamente, via email o su WhatsApp.",
+                contact_lbl_phone: "Telefono",
+                contact_call_hint: "Clicca per chiamare subito",
+                contact_email_hint: "Inviaci un'email",
+                contact_lbl_location: "Sede e Area",
+                contact_area_desc: "Operativi in tutta la Costa Smeralda",
+                contact_wa_btn: "Chatta su WhatsApp",
+                form_title: "Invia una Richiesta",
+                form_name: "Nome e Cognome *",
+                form_phone: "Telefono *",
+                form_service: "Servizio Richiesto *",
+                form_message: "Messaggio / Località",
+                form_submit: "Invia Richiesta",
+                form_success_title: "Grazie! Richiesta preparata con successo.",
+                form_success_desc: "Stiamo aprendo WhatsApp per completare l'invio a Elite Cleaning.",
+                footer_desc: "Servizi professionali di pulizia in tutta la Costa Smeralda con sede a Tempio Pausania, Sardegna. Qualità, affidabilità e cura dei dettagli.",
+                footer_links_title: "Link Rapidi",
+                footer_contact_title: "Contatti Diretti",
+                footer_rights: "Tutti i diritti riservati."
+            },
+            ro: {
+                brand_sub: "Costa Smeralda • Sardinia",
+                nav_home: "Acasă",
+                nav_services: "Servicii",
+                nav_about: "Despre Noi",
+                nav_contact: "Contact",
+                nav_cta: "Sună Acum",
+                hero_badge: "Tempio Pausania • Toată Costa Smeralda",
+                hero_title_1: "Excelență și Curățenie Impecabilă în ",
+                hero_title_2: "Costa Smeralda",
+                hero_subtitle: "Servicii profesionale de curățenie și igienizare pentru birouri, hoteluri, case de vacanță, curățenie după constructor și canapele. Atenție la detalii și seriozitate garantată.",
+                hero_cta_primary: "Solicită o Ofertă",
+                hero_cta_whatsapp: "Scrie-ne pe WhatsApp",
+                hero_trust_1: "Personal Calificat",
+                hero_trust_2: "Produse Profesionale",
+                hero_trust_3: "Punctualitate Garantată",
+                services_kicker: "Serviciile Noastre",
+                services_title: "Soluții Personalizate pentru Orice Nevoie",
+                services_desc: "Oferim intervenții rapide, profunde și discrete pe toată Costa Smeralda, adaptându-ne programului și cerințelor clienților noștri.",
+                srv1_title: "Birouri",
+                srv1_desc: "Curățenie de întreținere și generală pentru birouri, cabinete și spații comerciale pentru un mediu de lucru curat, sănătos și primitor.",
+                srv2_title: "Hoteluri și Structuri",
+                srv2_desc: "Suport specializat pentru hoteluri, pensiuni și B&B: igienizare camere, zone comune, recepții și pregătire sezonieră la standarde înalte.",
+                srv3_title: "Case de Vacanță",
+                srv3_desc: "Curățenie profesională pentru vile și apartamente turistice între turiști (check-out/check-in), igienizare băi și bucătării pentru recenzii de 5 stele.",
+                srv4_title: "După Constructor",
+                srv4_desc: "Îndepărtarea în profunzime a prafului fin, urmelor de vopsea, chit și mortar după renovări sau construcții noi. Spații gata de locuit.",
+                srv5_title: "Curățarea Canapelelor",
+                srv5_desc: "Spălare și igienizare în profunzime pentru canapele, fotolii, saltele și tapițerii. Eliminarea petelor, acarienilor și mirosurilor neplăcute.",
+                srv_btn: "Solicită detalii",
+                srv_cta_title: "Ofertă Gratuită și Rapidă",
+                srv_cta_desc: "Ai nevoie de un serviciu personalizat în Costa Smeralda? Contactează-ne astăzi pentru a primi o ofertă adaptată nevoilor tale.",
+                srv_cta_btn: "Contactează-ne Acum",
+                about_badge_title: "Zonă de Acoperire",
+                about_badge_desc: "Sediu în Tempio Pausania și acoperire completă pe toată Costa Smeralda.",
+                about_kicker: "Despre Noi",
+                about_title: "Profesionalism și Atenție la Detalii în Sardinia",
+                about_p1: "Cu sediul în <strong>Tempio Pausania</strong>, <strong>Elite Cleaning</strong> oferă standarde superioare în domeniul curățeniei civile, turistice și comerciale pe toată <strong>Costa Smeralda</strong>.",
+                about_p2: "Fie că este vorba despre o vilă cu vedere la mare, un hotel, un birou sau o intervenție intensivă după constructor, echipa noastră lucrează cu seriozitate, discreție și echipamente moderne.",
+                about_feat_1: "Seriozitate și Încredere Maximă",
+                about_feat_2: "Intervenții Rapide și Flexibile",
+                about_feat_3: "Acoperire Toată Costa Smeralda",
+                about_feat_4: "Igienizare Profesională",
+                contact_kicker: "Contact",
+                contact_title: "Solicită Oferta Ta Gratuită",
+                contact_desc: "Completează formularul sau contactează-ne direct prin telefon, email ori WhatsApp.",
+                contact_lbl_phone: "Telefon",
+                contact_call_hint: "Apasă pentru a suna imediat",
+                contact_email_hint: "Trimite-ne un email",
+                contact_lbl_location: "Sediu și Zonă",
+                contact_area_desc: "Activi pe toată Costa Smeralda",
+                contact_wa_btn: "Scrie pe WhatsApp",
+                form_title: "Trimite o Cerere",
+                form_name: "Nume și Prenume *",
+                form_phone: "Telefon *",
+                form_service: "Serviciul Dorit *",
+                form_message: "Mesaj / Localitate",
+                form_submit: "Trimite Cererea",
+                form_success_title: "Mulțumim! Cererea a fost pregătită.",
+                form_success_desc: "Deschidem WhatsApp pentru a finaliza trimiterea mesajului către Elite Cleaning.",
+                footer_desc: "Servicii profesionale de curățenie pe toată Costa Smeralda, cu sediul în Tempio Pausania, Sardinia. Calitate, seriozitate și atenție la detalii.",
+                footer_links_title: "Link-uri Rapide",
+                footer_contact_title: "Contact Direct",
+                footer_rights: "Toate drepturile rezervate."
+            },
+            en: {
+                brand_sub: "Costa Smeralda • Sardinia",
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_about: "About Us",
+                nav_contact: "Contact",
+                nav_cta: "Call Now",
+                hero_badge: "Tempio Pausania • All of Costa Smeralda",
+                hero_title_1: "Excellence and Impeccable Cleaning in ",
+                hero_title_2: "Costa Smeralda",
+                hero_subtitle: "Professional cleaning and sanitizing services for offices, hotels, holiday homes, post-construction sites, and sofas. Attention to detail and guaranteed reliability across northern Sardinia.",
+                hero_cta_primary: "Request a Quote",
+                hero_cta_whatsapp: "Message us on WhatsApp",
+                hero_trust_1: "Qualified Staff",
+                hero_trust_2: "Professional Products",
+                hero_trust_3: "Guaranteed Punctuality",
+                services_kicker: "Our Services",
+                services_title: "Tailored Solutions for Every Need",
+                services_desc: "We offer fast, thorough, and discreet services throughout Costa Smeralda, adapting to our clients' schedules and needs.",
+                srv1_title: "Offices",
+                srv1_desc: "Routine and deep cleaning for offices, professional studios, and commercial spaces to ensure a healthy, tidy, and welcoming work environment.",
+                srv2_title: "Hotels",
+                srv2_desc: "Specialized support for hotels, resorts, and B&Bs: room sanitization, common areas, lobbies, and high-standard seasonal preparation.",
+                srv3_title: "Holiday Homes",
+                srv3_desc: "Cleaning management for villas and tourist apartments with guest turnover (check-out/check-in), bathroom and kitchen sanitization for 5-star reviews.",
+                srv4_title: "Post-Construction",
+                srv4_desc: "Thorough removal of fine dust, paint residue, plaster, and lime after renovations or new builds. Spaces ready to move into.",
+                srv5_title: "Sofa Cleaning",
+                srv5_desc: "Deep washing and sanitizing of sofas, armchairs, mattresses, and upholstery. Elimination of stains, dust mites, and odors, restoring original freshness.",
+                srv_btn: "Request info",
+                srv_cta_title: "Free and Fast Quote",
+                srv_cta_desc: "Need a customized cleaning service in Costa Smeralda? Contact us today to receive a tailored proposal.",
+                srv_cta_btn: "Contact Us Now",
+                about_badge_title: "Service Area",
+                about_badge_desc: "Headquartered in Tempio Pausania with full coverage across all of Costa Smeralda.",
+                about_kicker: "About Us",
+                about_title: "Professionalism and Attention to Detail in Sardinia",
+                about_p1: "Based in <strong>Tempio Pausania</strong>, <strong>Elite Cleaning</strong> was founded with the goal of providing superior standards in residential, tourism, and commercial cleaning across all of <strong>Costa Smeralda</strong>.",
+                about_p2: "Whether it is a sea-view villa, a hotel, an office, or an intensive post-construction intervention, our team works with reliability, discretion, and modern equipment to guarantee spotless results.",
+                about_feat_1: "Utmost Reliability & Trust",
+                about_feat_2: "Fast & Flexible Service",
+                about_feat_3: "Full Costa Smeralda Coverage",
+                about_feat_4: "Certified Sanitization",
+                contact_kicker: "Contact",
+                contact_title: "Request Your Free Quote",
+                contact_desc: "Fill out the form or contact us directly by phone, email, or WhatsApp.",
+                contact_lbl_phone: "Phone",
+                contact_call_hint: "Click to call now",
+                contact_email_hint: "Send us an email",
+                contact_lbl_location: "Location & Area",
+                contact_area_desc: "Operating throughout Costa Smeralda",
+                contact_wa_btn: "Chat on WhatsApp",
+                form_title: "Send a Request",
+                form_name: "Full Name *",
+                form_phone: "Phone *",
+                form_service: "Requested Service *",
+                form_message: "Message / Location",
+                form_submit: "Send Request",
+                form_success_title: "Thank you! Request prepared successfully.",
+                form_success_desc: "Opening WhatsApp to finish sending your message to Elite Cleaning.",
+                footer_desc: "Professional cleaning services throughout Costa Smeralda, based in Tempio Pausania, Sardinia. Quality, reliability, and attention to detail.",
+                footer_links_title: "Quick Links",
+                footer_contact_title: "Direct Contact",
+                footer_rights: "All rights reserved."
+            }
+        };
+
+        let currentLang = 'it';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Update switcher button styles
+            const activeClass = "px-3 py-1 rounded-full text-xs font-bold transition-all bg-navyDeep text-white shadow-sm";
+            const inactiveClass = "px-3 py-1 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-navyDeep";
+
+            document.getElementById('btn-it').className = lang === 'it' ? activeClass : inactiveClass;
+            document.getElementById('btn-ro').className = lang === 'ro' ? activeClass : inactiveClass;
+            document.getElementById('btn-en').className = lang === 'en' ? activeClass : inactiveClass;
+
+            // Apply translations
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Update form placeholders for the selected language
+            const nameInput = document.getElementById('name');
+            const messageInput = document.getElementById('message');
+            if (lang === 'en') {
+                nameInput.placeholder = "John Smith";
+                messageInput.placeholder = "Indicate the area (e.g., Porto Cervo, Olbia, Tempio) and your needs...";
+            } else if (lang === 'ro') {
+                nameInput.placeholder = "Ion Popescu";
+                messageInput.placeholder = "Indică zona (ex. Porto Cervo, Olbia, Tempio) și nevoile tale...";
+            } else {
+                nameInput.placeholder = "Mario Rossi";
+                messageInput.placeholder = "Indica la zona (es. Porto Cervo, Olbia, Tempio) e le tue necessità...";
+            }
+        }
+
+        // Form Submission Handler (Opens WhatsApp with formatted message)
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            const feedback = document.getElementById('formFeedback');
+            feedback.classList.remove('hidden');
+
+            let text = '';
+            if (currentLang === 'it') {
+                text = `Salve Elite Cleaning! Vorrei un preventivo.\nNome: ${name}\nTelefono: ${phone}\nEmail: ${email || 'N/A'}\nServizio: ${service}\nDettagli: ${message || '-'}`;
+            } else if (currentLang === 'ro') {
+                text = `Bună ziua Elite Cleaning! Doresc o ofertă.\nNume: ${name}\nTelefon: ${phone}\nEmail: ${email || 'N/A'}\nServiciu: ${service}\nDetalii: ${message || '-'}`;
+            } else {
+                text = `Hello Elite Cleaning! I would like to request a quote.\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'N/A'}\nService: ${service}\nDetails: ${message || '-'}`;
+            }
+
+            const waUrl = `https://wa.me/393936400775?text=${encodeURIComponent(text)}`;
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 600);
+        });
+    </script>
+</body>
+</html>
+```
